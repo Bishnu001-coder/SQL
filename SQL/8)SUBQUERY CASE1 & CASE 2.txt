@@ -1,0 +1,216 @@
+1.WAQTD NAME OF THE EMPLOYEES EARNING MORE THAN ADAMS
+ans-select ename
+    from emp
+    where sal>(select sal from emp where ename ='ADAMS');
+-----------------------------------------------------------------
+
+2.WAQTD NAME AND SALARY OF THE EMPLOYEES EARNING LESS THAN KING
+ans- select ename,sal
+     from emp
+     where sal<(select sal from emp where ename ='KING');
+------------------------------------------------------------------
+3.WAQTD NAME AND DEPTNO OF THE EMPLOYEES IF THEY ARE WORKING IN THE SAME DEPT AS JONES
+ans-select ename,deptno
+    from emp 
+    where deptno=(select deptno from emp where ename ='JONES');
+-----------------------------------------------------------------------
+4.WAQTD NAME AND JOB OF ALL THE EMPLOYEES WORKING IN THE SAME DESIGNATION AS JAMES
+ans-select ename,job
+    from emp
+    where job=(select job from emp where ename ='JAMES');
+--------------------------------------------------------------------------------------------------
+5.WAQTD EMPNO AND ENAME ALONG WITH ANNUAL SALARY OF ALL THEEMPLOYEES IF THEIR ANNUAL SALARY IS GREATER THAN WARD ANNUAL SALARY.
+ans-select empno,ename,sal*12 as anu
+    from emp
+    where sal*12>(select sal*12 from emp where ename='WARD');
+------------------------------------------------------------------------------------------------------------
+6.WAQTD NAME AND HIREDATE OF THE EMPLOYEES IF THEY ARE HIRED BEFORE SCOTT
+ans- select ename,hiredate
+     from emp
+     where hiredate<(select hiredate from emp where ename='SCOTT');
+------------------------------------------------------------------------------------------------------
+7.WAQTD NAME AND HIREDATE OF THE EMPLOYEES IF THEY ARE HIRED AFTER THE PRESIDENT
+ans- select ename,hiredate
+     from emp 
+     where hiredate>(select hiredate from emp where job='PRESIDENT');
+-----------------------------------------------------------------------------------------------------------------
+8.WAQTD NAME AND SAL OF THE EMPLOYEE IF THEY ARE EARNING SAL LESS THAN THE EMPLOYEE WHOS EMPNO IS 7839
+ans- select ename,hiredate
+     from emp 
+     where hiredate<(select hiredate from emp where job='PRESIDENT');
+----------------------------------------------------------------------------------------------------------------------
+9.WAQTD ALL THE DETAILS OF THE EMPLOYEES IF THE EMPLOYEES ARE HIRED BEFORE MILLER .
+ans-select *
+    from emp
+    where hiredate<(select hiredate from emp where ename='MILLER');
+-------------------------------------------------------------------------------------------------------------------------
+10.WAQTD ENAME AND EMPNO OF THE EMPLOYEES IF EMPLOYEES ARE EARNING MORE THAN ALLEN
+
+ans- SELECT EMPNO, ENAME
+     FROM EMP
+     WHERE SAL > (SELECT SAL FROM EMP WHERE ENAME = 'ALLEN');
+--------------------------------------------------------------------------------------------
+11.WAQTD ENAME AND SALARY OF ALL THE EMPLOYEES WHO ARE EARNING MORE THAN MILLER BUT LESS THAN ALLEN
+------------------------------------------------------------------------------------------------------------------
+ans-SELECT ENAME, SAL
+    FROM EMP
+    WHERE SAL > (SELECT SAL FROM EMP WHERE ENAME = 'MILLER')
+    AND SAL < (SELECT SAL FROM EMP WHERE ENAME = 'ALLEN');
+---------------------------------------------------------------------------------------------------------------------------
+12.WAQTD ALL THE DETAILS OF THE EMPLOYEES WORKING IN DEPT 20 AND WORKING IN THE SAME DESIGNATION AS SMITH
+ans- SELECT * 
+     FROM EMP 
+     WHERE DEPTNO = 20 
+     AND JOB = (SELECT JOB FROM EMP WHERE ENAME = 'SMITH');
+------------------------------------------------------------------------------------------------------------------
+13.WAQTD ALL THE DETAILS OF THE EMPLOYEES WORKING AS MANAGER IN THE SAME DEPT AS TURNER
+
+ans-SELECT * 
+FROM EMP 
+WHERE JOB = 'MANAGER' 
+AND DEPTNO = (SELECT DEPTNO FROM EMP WHERE ENAME = 'TURNER');
+
+-------------------------------------------------------------------------------------------------------------------
+14.WAQTD NAME AND HIREDATE OF THE EMPLOYEES HIRED AFTER 1980 AND BEFORE KING
+ans- select ename,hiredate
+     from emp 
+     where hiredate>'31-DEC-1979'
+     and hiredate<(select hiredate from emp where ename='KING');
+--------------------------------------------------------------------------------------------------------------------
+15.WAQTD NAME AND SAL ALONG WITH ANNUAL SAL FOR ALL EMPLOYEES WHOS SAL IS LESS THAN BLAKE AND MORE THAN 3500
+--------------------------------------------------------------------------------------------------------------------
+ans-select ename,sal,sal*12 as anu_sal
+    from emp 
+    where sal<(select sal from emp where ename='BLAKE')
+    and sal*12>3500;
+--------------------------------------------------------------------------------------------------------------------
+16.WAQTD ALL THE DETAILS OF EMPLOYEES WHO EARN MORE THAN SCOTT BUT LESS THAN KING
+ans-SELECT * 
+    FROM EMP 
+    WHERE SAL > (SELECT SAL FROM EMP WHERE ENAME = 'SCOTT')
+    AND SAL < (SELECT SAL FROM EMP WHERE ENAME = 'KING');
+------------------------------------------------------------------------------------------------------------------------
+17.WAQTD NAME OF THE EMPLOYEES WHOS NAME STARTS WITH 'A' AND WORKS IN THE SAME DEPT AS BLAKE
+ans-SELECT ENAME 
+FROM EMP 
+WHERE ENAME LIKE 'A%' 
+AND DEPTNO = (SELECT DEPTNO FROM EMP WHERE ENAME = 'BLAKE');
+-----------------------------------------------------------------------------------------------------------------------------
+18.WAQTD NAME AND COMM IF EMPLOYEES EARN COMISSION AND WORK IN THE SAME DESIGNATION AS SMITH
+ans- SELECT ENAME, COMM
+     FROM EMP
+     WHERE COMM IS NOT NULL AND COMM > 0
+     AND JOB = (SELECT JOB FROM EMP WHERE ENAME = 'SMITH');
+------------------------------------------------------------------------------------------------------------------------------------
+19.WAQTD DETAILS OF ALL THE EMPLOYEES WORKING AS CLERK IN THE SAME DEPT AS TURNER
+ans-SELECT * 
+    FROM EMP 
+    WHERE JOB = 'CLERK' 
+    AND DEPTNO = (SELECT DEPTNO FROM EMP WHERE ENAME = 'TURNER');
+-----------------------------------------------------------------------------------------------------------------------------------------
+20.WAQTD ENAME, SAL AND DESIGNATION OF THE EMPLOYEES WHOS ANNUAL SALARY IS MORE THAN SMITH AND LESS THAN KING
+ans-SELECT ENAME, SAL, JOB
+    FROM EMP
+    WHERE SAL * 12 > (SELECT SAL FROM EMP WHERE ENAME = 'SMITH') * 12
+    AND SAL * 12 < (SELECT SAL FROM EMP WHERE ENAME = 'KING') * 12;
+-----------------------------------------------------------------------------------------------------------------------------
+21.WAQTD DNAME OF THE EMPLOYEES WHOS NAME IS SMITH
+-------------------------------------------------------------------------------------------------------------------------------
+ans-select dname from dept
+    where deptno=(select deptno from emp where ename='SMITH');
+-----------------------------------------------------------------------------------------------------------------------------
+22.WAQTD DNAME AND LOC OF THE EMPLOYEE WHOS ENAME IS KING
+ans-
+----------------------------------------------------------------
+23.WAQTD LOC OF THE EMP WHOS EMPLOYEE NUMBER IS 7902
+ans-select loc from dept
+    where deptno=(select deptno from emp where empno =7902);
+--------------------------------------------------------------------------------------
+24.WAQTD DNAME AND LOC ALONG WITH DEPTNO OF THE EMPLOYEE WHOS NAME ENDS WITH 'R' .
+ans-select dname,loc
+    from dept
+    where deptno in (select deptno from emp where ename like '%R');
+--------------------------------------------------------------------------------------
+25.WAQTD DNAME OF THE EMPLOYEE WHOS DESIGNATION IS PRESIDENT
+ans-select dname from dept
+    where deptno =(select deptno from emp where job='PRESIDENT');
+----------------------------------------------------------------------------------------
+
+26.WAQTD NAMES OF THE EMPLOYEES WORKING IN ACCOUNTING DEPARTMENT
+ans-  select ename from emp
+ where deptno=(select deptno from dept where dname='ACCOUNTING');
+-----------------------------------------------------------------------------------------
+
+27.WAQTD ENAME AND SALARIES OF THE EMPLOYEES WHO ARE WORKING IN THE LOCATION CHICAGO
+ans-  select ename,sal
+      from emp
+      where deptno=(select deptno from dept where loc='CHICAGO');
+--------------------------------------------------------------------------------------------
+28.WAQTD DETAILS OF THE EMPLOYEES WORKING IN SALES
+ans-select emp.*
+    from emp
+    where deptno=(select deptno from dept where dname ='SALES');
+----------------------------------------------------------------------------------------------
+29.WAQTD DETAILS OF THE EMP ALONG WITH ANNUAL SALARY IF EMPLOYEES ARE WORKING IN NEW YORK
+ans-select emp.*,sal*12 as anu_sal
+    from emp
+    where deptno=(select deptno from dept where loc ='NEW YORK');
+--------------------------------------------------------------------------------------------------
+30.WAQTD NAMES OF EMPLOYEES WORKING IN OPERATIONS DEPARTMENT
+ans-select ename
+    from emp
+    where deptno in (select deptno from dept where dname='OPERATIONS');
+----------------------------------------------------------------------------------------------------
+31.WAQTD NAMES OF THE EMPLOYEES EARNING MORE THAN SCOTT IN ACCOUNTING DEPT
+ans- select ename
+     from emp
+     where sal>(select sal from emp where ename='SCOTT')
+     and  deptno=(select deptno from dept where dname ='ACCOUNTING');
+-------------------------------------------------------------------------------------------------------
+32.WAQTD DETAILS OF THE EMPLOYEES WORKING AS MANAGER IN THE LOCATION CHICAGO
+ans-select emp.*
+    from emp 
+    where job='MANAGER' and deptno=(select deptno from dept where loc='CHICAGO');
+---------------------------------------------------------------------------------------------------------
+33.WAQTD NAME AND SAL OF THE EMPLOYEES EARNING MORE THAN KING IN THE DEPT ACCOUNTING 
+ans- SELECT ENAME, SAL
+     FROM EMP
+     WHERE SAL > (SELECT SAL FROM EMP WHERE ENAME = 'KING')
+     AND DEPTNO = (SELECT DEPTNO FROM DEPT WHERE DNAME = 'ACCOUNTING');
+---------------------------------------------------------------------------------------------------------------------------
+34.WAQTD DETAILS OF THE EMPLOYEES WORKING AS SALESMAN IN THE DEPARTEMENT SALES
+ans-SELECT * 
+    FROM EMP
+    WHERE JOB = 'SALESMAN'
+    AND DEPTNO = (SELECT DEPTNO FROM DEPT WHERE DNAME = 'SALES');
+---------------------------------------------------------------------------------------------------------------
+35.WAQTD NAME , SAL , JOB , HIREDATE OF THE EMPLOYEES WORKING IN OPERATIONS DEPARTMENT AND HIRED BEFORE KING
+ans-SELECT ENAME, SAL, JOB, HIREDATE
+    FROM EMP
+    WHERE DEPTNO = (SELECT DEPTNO FROM DEPT WHERE DNAME = 'OPERATIONS')
+    AND HIREDATE < (SELECT HIREDATE FROM EMP WHERE ENAME = 'KING');
+-----------------------------------------------------------------------------------------------------------------------
+36.DISPLAY ALL THE EMPLOYEES WHOSE DEPARTMET NAMES ENDING 'S'.
+ans- SELECT * 
+     FROM EMP 
+     WHERE DEPTNO IN (SELECT DEPTNO FROM DEPT WHERE DNAME LIKE '%S');
+-------------------------------------------------------------------------------------------------------------------------
+37.WAQTD DNAME OF THE EMPLOYEES WHOS NAMES HAS CHARACTER 'A' IN IT .
+ans-SELECT DNAME
+    FROM DEPT
+    WHERE DEPTNO IN (SELECT DEPTNO FROM EMP WHERE ENAME LIKE '%A%');
+----------------------------------------------------------------------------------------------------------------------------------
+38.WAQTD DNAME AND LOC OF THE EMPLOYEES WHOS SALARY IS RUPEES 800 .
+ans-select dname,loc
+    from dept
+    where deptno=(select deptno from emp where sal=800);
+-----------------------------------------------------------------------------------------------------------------------------------------
+39.WAQTD DNAME OF THE EMPLOYEES WHO EARN COMISSION
+ans-select dname
+    from dept
+    where deptno in (select deptno from emp where comm is not null);
+------------------------------------------------------------------------------------------------------------------------------------
+40.WAQTD LOC OF THE EMPLOYEES IF THEY EARN COMISSION IN DEPT 40
+ans-select loc
+    from dept
+    where deptno=(select deptno from emp where comm is not null and deptno =40);

@@ -1,0 +1,111 @@
+1.WAQTD DETAILS OF THE EMPLOYEES WORKING AS CLERK AND EARNING LESS THAN 1500
+ans- select *
+     from emp
+     where job='CLERK' and sal<1500;
+-----------------------------------------------------------------------------------------
+
+2.WAQTD NAME AND HIREDATE OF THE EMPLOYEES WORKING AS MANAGER IN DEPT 30
+ans- select ename,hiredate
+     from emp
+     where job='MANAGER' and deptno=30;
+------------------------------------------------------------------------------------------
+
+3.WAQTD DETAILS OF THE EMP ALONG WITH ANNUAL SALARY IF THEY ARE WORKING IN DEPT 30 AS SALESMAN AND THEIR ANNUAL SALARY HAS TO BE GREATER THAN 14000
+ans-select empno,ename,job,mgr,hiredate,sal,comm,deptno,(sal*12) as anu_sal
+    from emp
+    where deptno=30 and job='SALESMAN' and (sal*12)>14000;
+-----------------------------------------------------------------------------------------------
+
+4.WAQTD ALL THE DETAILS OF THE EMP WORKING IN DEPT 30 OR AS ANALYST
+ans- select *
+     from emp
+     where job='ANALYST' or deptno=30;
+-----------------------------------------------------------------------------------------------
+
+5.WAQTD NAMES OF THE EMPMLOYEES WHOS SALARY IS LESS THAN 1100 AND THEIR DESIGNATION IS CLERK
+ans- select ename 
+     from emp
+     where sal<1100 and job='CLERK';
+------------------------------------------------------------------------------------------------
+6.WAQTD NAME AND SAL , ANNUAL SAL AND DEPTNO IF DEPTNO IS 20 EARNING MORE THAN 1100 AND ANNUAL SALARY EXCEEDS 12000
+ans- select ename,sal,deptno,(sal*12) as anu_sal
+     from emp
+     where deptno =20 and sal>1100 and (sal*12)>12000;
+----------------------------------------------------------------------------------------------------
+
+7.WAQTD EMPNO AND NAMES OF THE EMPLOYEES WORKING AS MANAGER IN DEPT 20
+ans-select empno,ename
+    from emp
+    where job='MANAGER' and deptno=20;
+----------------------------------------------------------------------------------------------------------
+8.WAQTD DETAILS OF EMPLOYEES WORKING IN DEPT 20 OR 30
+ans-select empno,ename
+    from emp
+    where deptno =20 or deptno=20;
+
+----------------------------------------------------------------------------------------------------------------
+9.WAQTD DETAILS OF EMPLOYEES WORKING AS ANALYST IN DEPT 10
+ans-select *
+    from emp
+    where job='ANALYST' and deptno='10';
+-----------------------------------------------------------------------------------------------------------------------
+
+10.WAQTD DETAILS OF EMPLOYEE WORKING AS PRESIDENT WITH SALARY OF RUPEES 4000
+ans-select ename
+    from emp
+    where job='PRESIDENT' and sal=4000;
+--------------------------------------------------------------------------------------
+11.WAQTD NAMES AND DEPTNO , JOB OF EMPS WORKING AS CLERK IN DEPT 10 OR 20
+ans-select ename,deptno
+    from emp
+    where job='CLERK' and deptno=10 or deptno=20;
+-------------------------------------------------------------------------------------
+
+12.WAQTD DETAILS OF EMPLOYEES WORKING AS CLERK OR MANAGER IN DEPT 10
+ans- select *
+     from emp
+     where ( job='CLERK' or job='MANAGER') and deptno=10;
+--------------------------------------------------------------------------------------
+13.WAQTD NAMES OF EMPLOYEES WORKING IN DEPT 10 , 20 , 30 , 40
+ans=select ename
+    from emp
+    where deptno in (10,20,30,40);
+---------------------------------------------------------------------------------------
+
+14.WAQTD DETAILS OF EMPLOYEES WITH EMPNO 7902,7839
+ans-select *
+    from emp
+    where empno in (7902,7839);
+----------------------------------------------------------------------------------------
+15.WAQTD DETAILS OF EMPLOYEES WORKING AS MANAGER OR SALESMAN OR CLERK
+ans-select *
+    from emp
+    where job='MANAGER' or job='SALESMAN' or job='CLERK';
+-----------------------------------------------------------------------------------------
+16.WAQTD NAMES OF EMPLOYEES HIRED AFTER 81 AND BEFORE 87
+ans-select ename
+    from emp
+    where hiredate>'20-FEB-81' and hiredate<'23-MAY-87';
+----------------------------------------------------------------------------------------------
+17.WAQTD DETAILS OF EMPLOYEES EARNING MORE THAN 1250 BUT LESS THAN 3000
+ans- select * 
+     from emp
+     where sal>'1250' and sal<'3000';
+------------------------------------------------------------------------------------------------
+18.WAQTD NAMES OF EMPLOYEES HIRED AFTER 81 INTO DEPT 10 OR 30
+ans- select ename
+     from emp
+     where hiredate>'20-FEB-81' and (deptno='10' or deptno='30');
+
+19.WAQTD NAMES OF EMPLOYEES ALONG WITH ANNUAL SALARY FOR THE EMPLOYEES WORKING AS MANAGER OR CLERK INTO DEPT 10 OR 30
+ans-select ename,sal*12 as anu_sal
+    from emp
+    where job='MANAGER' or job='CLERK' and deptno ='10' or deptno = '30';
+
+20.WAQTD ALL THE DETAILS ALONG WITH ANNUAL SALARY IF SAL IS BETWEEN 1000 AND 4000 ANNUAL SALARY MORE THAN 15000
+ans-
+ select emp.*,sal*12 as anu
+ from emp
+ where sal between 1000 and 4000 and sal*12>15000;
+_________________________________________________________________________
+

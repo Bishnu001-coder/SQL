@@ -1,0 +1,97 @@
+1.WAQTD 2ND MAXIMUM SALARY.
+ans-SELECT MAX(sal) AS Second_Max_Salary  
+FROM emp  
+WHERE sal < (SELECT MAX(sal) FROM emp);
+------------------------------------------------------------------------
+2.WAQTD 5TH MAXIMUM SALARY
+
+ans-select max(Sal) from emp
+where sal<(select max(Sal) from emp
+where sal<(select max(sal) from emp
+where sal<(select max(sal) from emp
+where sal<(select max(sal) from emp))));
+-------------------------------------------------------------------------------------------------------
+
+3.WAQTD NAME OF THE EMPLOYEE EARNING 3RD MAXIMUM SALARY
+ans-select ename
+from emp
+where sal=(select max(sal) from emp
+where sal<(select max(sal) from emp
+where sal<(select max(sal) from emp)));
+----------------------------------------------------------------------------
+4.WAQTD EMPNO OF THE EMPLOYEE EARNING 2D MAXIMUM SALARY.
+ans-select empno
+from emp
+where sal in (select max(sal)
+            	from emp where sal<(select max(sal)
+                                   	from emp ));
+-------------------------------------------------------------
+5.WAQTD DEPARTMENT NAME OF AN EMPLOYEE GETTING 5TH MAX SAL
+ans-
+SELECT dname 
+FROM dept
+WHERE deptno = (
+    SELECT deptno 
+    FROM emp 
+    WHERE sal = (
+        SELECT MAX(sal) 
+        FROM emp 
+        WHERE sal < (
+            SELECT MAX(sal) 
+            FROM emp 
+            WHERE sal < (
+                SELECT MAX(sal) 
+                FROM emp 
+                WHERE sal < (
+                    SELECT MAX(sal) 
+                    FROM emp
+                )
+            )
+        )
+    )
+);
+
+-------------------------------------------------------------------------------
+6.WAQTD DETAILS OF THE EMPLOYEE WHO WAS HIRED 2nd
+ans-select *
+from emp
+where hiredate=(
+                select min(hiredate)
+                    from emp
+                       where hiredate>(
+                                        select min(hiredate) from emp
+                                       )
+                );
+------------------------------------------------------------------------------------
+
+7.WAQTD NAME OF THE EMPLOYEE HIRED BEFORE THE LAST EMPLOYEE-
+
+ans-select ename
+from emp
+where hiredate=(select max(hiredate) from emp
+where hiredate<(select max(hiredate) from emp));
+
+---------------------------------------------------------------------------------------
+8.WAQTD LOC OF THE EMPLOYEE WHO WAS HIRED FIRST
+
+ans-select loc from dept
+where deptno =(select deptno from emp where hiredate=(select max(hiredate) from emp));
+
+------------------------------------------------------------------------------------------
+9.WAQTD DETAILS OF THE EMPLOYEE EARNING 7TH MINIMUM SALARY 
+
+ans-select * from emp
+where sal=(select min(sal) from emp
+where sal>(select min(sal) from emp
+ where sal>(select min(sal) from emp
+ where sal>(select min(sal) from emp
+ where sal>(select min(sal) from emp
+ where sal>(select min(sal) from emp
+ where sal>(select min(sal) from emp)))))));
+
+10.WAQTD DNAME OF EMPLOYEE GETTING 2ND MAXIMUM SALARY
+ 
+ans-select dname from dept
+where deptno in (select deptno from emp
+   where sal=(select max(sal) from emp
+ where sal<(select max(sal) from emp)));

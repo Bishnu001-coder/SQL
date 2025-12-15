@@ -1,0 +1,60 @@
+1.WRITE A QUERY TO DISPLAY ALL THE DETAILS FROM THE EMPLOYEE TABLE.
+2.WAQTD NAMES OF ALL THE EMPLOYEES.
+3.WAQTD NAME AND SALARY GIVEN TO ALL THE EMPLOYEES.
+4.WAQTD NAME AND COMMISSION GIVEN TO ALL THE EMPLOYEES.
+5.WAQTD EMPLOYEE ID AND DEPARTMENT NUMBER OF ALL THE EMPLOYEES IN EMP TABLE.
+6.WAQTD ENAME AND HIREDATE OF ALL THE EMPLOYEES .
+7.WAQTD NAME AND DESIGNATION OF ALL THE EMPLPOYEES .
+8.WAQTD NAME , JOB AND SALARY GIVEN ALL THE EMPLOYEES.
+9.WAQTD DNAMES PRESENT IN DEPARTMENT TABLE.
+10.WAQTD DNAME AND LOCATION PRESENT IN DEPT TABLE
+
+
+
+-------------------------------------------------------------------------------------------------
+1)WRITE A QUERY TO DISPLAY ALL THE DETAILS FROM THE EMPLOYEE TABLE.
+ans-SELECT *
+    FROM emp;
+------------------------------------------------------------------------------
+2)WAQTD NAMES OF ALL THE EMPLOYEES.
+ans- SELECT ENAME
+     FROM emp;
+-------------------------------------------------------------------------------
+3)WAQTD NAME AND SALARY GIVEN TO ALL THE EMPLOYEES.
+ans-SELECT ENAME,SAL
+    FROM emp;
+-------------------------------------------------------------------------------
+4)WAQTD NAME AND COMMISSION GIVEN TO ALL THE EMPLOYEES.
+ans-select ename,comm
+    from emp
+    where comm is not null; || where comm !=null;
+method 2--
+ans-select ename,comm
+    from emp
+    where comm>=0;
+----------------------------------------------------------------------------------
+5)WAQTD EMPLOYEE ID AND DEPARTMENT NUMBER OF ALL THE EMPLOYEES IN EMP TABLE.
+ans-select empno,deptno
+    from emp;
+----------------------------------------------------------------------------------
+6)WAQTD ENAME AND HIREDATE OF ALL THE EMPLOYEES .
+ans-select ename,hiredate
+    from emp;
+----------------------------------------------------------------------------------
+7)WAQTD NAME AND DESIGNATION OF ALL THE EMPLPOYEES's
+ans-select ename,job
+    from emp;
+------------------------------------------------------------------------------------
+8)WAQTD NAME , JOB AND SALARY GIVEN ALL THE EMPLOYEES.
+ans-select ename,job,salary
+	from emp;
+------------------------------------------------------------------------------------
+9)WAQTD DNAMES PRESENT IN DEPARTMENT TABLE.
+ans- select dname
+     from dept;
+------------------------------------------------------------------------------------
+10)WAQTD DNAME AND LOCATION PRESENT IN DEPT TABLE
+ans- select dname,loc
+     from dept;
+-------------------------------------------------------------------------------------
+

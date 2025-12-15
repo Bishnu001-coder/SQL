@@ -1,0 +1,137 @@
+ 2. Joins
+A. Inner Join / Equi Join
+WAQTD employee details and dept details
+
+WAQTD ename and dname of employees who are salesman or manager in NY or Chicago
+
+WAQTD ename, deptno, dname for dept 10, 20, 30
+
+WAQTD dname and salary for employees in Accounting
+
+WAQTD dname and annual salary for employees with salary > 2340
+
+WAQTD ename and dname where dname has character 'A'
+
+WAQTD dname and job for employees where both start with 'S'
+
+WAQTD dname and mgr no for employees reporting to 7839
+
+WAQTD dname and hiredate for employees hired after 1983 in Accounting or Research
+
+WAQTD ename and dname for employees getting commission in dept 10 or 30
+
+WAQTD loc and avg salary excluding enames with second char 'A'
+
+WAQTD emp and loc if employee is manager under 7839
+
+WAQTD dname and empno for clerks having managers
+
+WAQTD dname and total salary if at least 4 employees in dept
+
+WAQTD dname and count of employees if job is manager or clerk
+
+B. Self Join
+WAQTD employee name and manager name
+
+WAQTD emp and manager name if same salary
+
+WAQTD emp and manager name if emp is clerk
+
+WAQTD emp and manager's job if manager is in dept 10 or 20
+
+WAQTD emp and manager salary if both earn >2300
+
+WAQTD emp and manager hiredate if hired before 1982
+
+WAQTD emp and manager comm if emp is salesman and manager in dept 30
+
+WAQTD emp, manager name and salaries if emp earns more
+
+WAQTD emp and manager name if both have same job
+
+WAQTD emp and manager name if manager is actual manager
+
+WAQTD emp, manager names and annual salaries if emp in 10/20 and manager earns more
+
+WAQTD emp and manager's designation for all
+
+WAQTD emp and manager's salary if salary ends with 50
+
+📌 3. Multiple Table Joins
+WAQTD ename, manager name, manager's manager name
+
+WAQTD ename, manager name, emp dname, manager dname
+
+WAQTD ename, manager, mgr’s mgr, and all dept names
+
+WAQTD ename, mgr, mgr’s mgr name, emp dname, mgr’s mgr dname
+
+WAQTD ename, mgr’s mgr name, emp dname, mgr’s mgr loc
+
+WAQTD ename, mgr’s name, and emp loc if clerk
+
+WAQTD ename, manager salary, and location if manager is PRESIDENT
+
+WAQTD ename, emp salary, manager name/salary, and emp dname if emp earns more
+
+WAQTD ename, salary, manager name and dname if manager in NY with salary >3000
+
+WAQTD ename, emp dname, manager name and dname if emp and manager in same loc
+
+WAQTD ename, emp hiredate, mgr hiredate if mgr hired before emp in Accounting
+
+WAQTD emp name, manager name and manager’s manager name
+
+WAQTD ename, dname, manager name and dname if manager hired before 1982
+
+WAQTD emp name + dname, manager name + loc, mgr’s mgr name + loc
+
+WAQTD emp name + dname, mgr’s salary + dname, mgr’s mgr job + dname with conditions
+
+📌 4. Outer Joins (Left, Right, Full)
+List dname with no employees
+
+Display all dept names, and if employee exists, display name
+
+📌 5. Row Numbering / Pagination (ROWNUM)
+WAQTD first 3 records
+
+WAQTD 3rd record
+
+WAQTD first 50% records
+
+WAQTD last 5 records
+
+WAQTD even records
+
+WAQTD odd records
+
+WAQTD 5th, 8th, and 11th records
+
+📌 6. Correlated Subqueries
+WAQTD Nth max/min salary using correlated subquery
+
+WAQTD dept details where employees are working
+
+WAQTD dept details where no employee working
+
+📌 7. DDL (Data Definition Language)
+Create user and grant permissions
+
+Create tables: CUSTOMER, PRODUCT, STUDENTS, COURSES, ENROLLMENTS
+
+Alter table: Add, Rename, Modify, Drop column
+
+Drop table, Flashback, Purge, Truncate
+
+📌 8. DML (Insert, Update, Delete)
+Insert values (all 3 syntaxes)
+
+Update salary by 10% if employee in Accounting and reports to KING
+
+Delete duplicate records wrt ename using ROWID
+
+📌 9. TCL / DCL
+COMMIT, ROLLBACK, SAVEPOINT, EXIT
+
+GRANT and REVOKE access on tables

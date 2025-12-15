@@ -1,0 +1,62 @@
+1.WAQTD SMITHS REPORTING MANAGER'S NAME
+ans-SELECT ename  
+FROM emp  
+WHERE empno = (SELECT mgr FROM emp WHERE ename = 'SMITH');
+
+-------------------------------------------------------------
+2.WAQTD ADAMS MANAGER'S MANAGER NAME
+ans-select ename
+    from emp
+    where empno=(select mgr from emp where empno=(select mgr from emp where ename='ADAMS'));
+
+------------------------------------------------------------
+3.WAQTD DNAME OF JONES MANAGER
+ans-select dname
+    from dept
+    where deptno=(select deptno from emp 
+    where empno =(select mgr from emp where ename='JONES'));
+
+-------------------------------------------------------------
+4.WAQTD MILLER'S MANAGER'S SALARY
+ans-SELECT sal  
+    FROM emp  
+    WHERE empno = (SELECT mgr FROM emp WHERE ename = 'MILLER');
+
+-----------------------------------------------------------------
+5.WAQTD LOC OF SMITH'S MANAGER'S MANAGER.
+ans-select loc
+    from dept
+    where deptno=(select deptno from emp
+    where empno=(select mgr from emp 
+    where empno=(select mgr from emp
+    where ename='SMITH')));
+
+--------------------------------------------------------------------
+6.WAQTD NAME OF THE EMPLOYEES REPORTING TO BLAKE
+ans-select ename
+    from emp
+    where mgr in (select empno from emp where ename='BLAKE');
+----------------------------------------------------------------------
+7.WAQTD NUMBER OF EMPLPOYEES REPORTING TO KING
+ans-select ename
+from emp
+where mgr in (select empno from emp where ename='KING');
+---------------------------------------------------------------------
+8.WAQTD DETAILS OF THE EMPLOYEES REPORTING TO JONES
+ans-select * from emp
+where mgr=(select empno from emp where ename='JONES');
+----------------------------------------------------------------------
+9.WAQTD ENAMES OF THE EMPLOYEES REPORTING TO BLAKE'S MANAGER
+ans- 
+ select ename
+ from emp
+ where mgr in (select empno from emp where empno =(select mgr from emp where ename='BLAKE'));
+------------------------------------------------------------------------------------------------
+SELECT ENAME FROM EMP WHERE MGR = (    SELECT MGR FROM EMP     WHERE ENAME = 'BLAKE');
+
+--------------------------------------------------------------------------------------------------
+10.WAQTD NUMBER OF EMPLOYEES REPORTING TO FORD'S MANAGER
+ans-
+select cou
+from emp
+where mgr in(select empno from emp where empno=(select mgr from emp where ename='FORD'));

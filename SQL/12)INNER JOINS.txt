@@ -1,0 +1,60 @@
+1.NAME OF THE EMPLOYEE AND HIS LOCATION OF ALL THE EMPLOYEES .
+ans-  SELECT e.ename, d.loc  
+ FROM emp e  
+ INNER JOIN dept d ON e.deptno = d.deptno;
+------------------------------------------------------------------------------------------
+2.WAQTD DNAME AND SALARY FOR ALL THE EMPLOYEE WORKING IN ACCOUNTING.
+
+ans-SELECT d.dname, e.sal  
+    FROM emp e  
+    INNER JOIN dept d ON e.deptno = d.deptno
+    WHERE d.dname = 'ACCOUNTING';
+
+----------------------------------------------------------------------------------------------
+3.WAQTD DNAME AND ANNUAL SALARY FOR ALL EMPLOYEES WHOS SALARY IS MORE THAN 2340
+
+ans- select d.dname,e.sal*12
+     from emp e inner join dept d on e.deptno=d.deptno
+     where sal>2340;
+
+------------------------------------------------------------------------------------------------
+4.WAQTD ENAME AND DNAME FOR EMPLOYEES HAVING CAHARACTER 'A' IN THEIR DNAME
+ans- select e.ename,d.dname
+     from emp e inner join dept d on e.deptno=d.deptno
+     where ename like '%A%' and dname like '%A%';
+
+------------------------------------------------------------------------------------------------
+5.WAQTD ENAME AND DNAME FOR ALL THE EMPLOYEES WORKING AS SALESMAN
+ans-select e.ename,d.dname
+    from emp e inner join dept d on e.deptno=d.deptno
+    where job='SALESMAN';
+
+------------------------------------------------------------------------------------------------
+6.WAQTD DNAME AND MGR NO FOR EMPLOYEES REPORTING TO 7839
+ans-select d.dname,e.mgr
+    from emp e inner join dept d on  e.deptno=d.deptno
+    where mgr=7839;
+
+------------------------------------------------------------------------------------------------
+7.WADTD DNAME AND JOB FOR ALL THE EMPLOYEES WHOS JOB AND DNAME STARTS WITH CHARACTER 'S'
+ans-SELECT d.dname, e.job  
+    FROM emp e  
+    INNER JOIN dept d ON e.deptno = d.deptno 
+    WHERE e.job LIKE 'S%'  
+    AND d.dname LIKE 'S%';
+
+--------------------------------------------------------------------------------------------------
+8.WAQTD DNAME AND HIREDATE FOR EMPLOYEES HIRED AFTER 83 INTO ACCOUNTING OR RESEARCH DEPT
+ans-
+
+----------------------------------------------------------------------------------------------------
+9.WAQTD ENAME AND DNAME OF THE EMPLOYEES WHO ARE GETTING COMM IN DEPT 10 OR 30
+ans-select e.ename,d.dname from emp e inner join dept d on e.deptno=d.deptno
+    where e.comm>0 and e.deptno=10 or e.deptno=30;
+-------------------------------------------------------------------------------------------------------
+10.WAQTD DNAME AND EMPNO FOR ALL THE EMPLOYEES WHO'S EMPNO ARE (7839,7902) AND ARE WORKING IN LOC NEW YORK.
+ans-select d.dname,e.ename
+    from emp e inner join dept d on e.deptno=d.deptno
+    where e.empno in(7839,7902) and d.loc='NEW YORK';
+
+-------------------------------------------------------------------------------------------------------------

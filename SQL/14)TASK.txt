@@ -1,0 +1,144 @@
+1.WAQTD NAME OF THE EMPLOYEES WHO ARE HAVING ATLEAST 3 REPORTINGS .
+ans-SELECT e.ename AS employee_name  
+    FROM emp e  
+    WHERE (SELECT COUNT(*) FROM emp WHERE mgr = e.empno) >= 3;
+
+----------------------------------------------------------------------------------------------------------
+2.WAQTD NAME OF THE DEPARTMENT IN WHICH THERE ARE ATLEAST 3 EMPLOYEES WHOS NAME HAS A CHAR 'A' IN IT .
+ans-SELECT d.dname  
+    FROM dept d  
+    JOIN emp e ON d.deptno = e.deptno  
+    WHERE e.ename LIKE '%A%'  
+    GROUP BY d.dname  
+    HAVING COUNT(e.ename) >= 3;
+
+-----------------------------------------------------------------------------------------------------------
+3.WAQTD NUMBER OF EMPLOYEES REPORTING TO KING.
+ans-
+   SELECT COUNT(*) AS num_reportees  
+   FROM emp  
+   WHERE mgr = (SELECT empno FROM emp WHERE ename = 'KING');
+ 
+-------------------------------------------------------------------------------------------------------------
+4.WAQTD NAME OF THE DEPARTMENT IN WHICH SMITH'S MANAGER IS WORKING .
+ans-SELECT d.dname  
+    FROM dept d  
+    JOIN emp e ON d.deptno = e.deptno  
+    WHERE e.empno = (SELECT mgr FROM emp WHERE ename = 'SMITH');
+
+
+--------------------------------------------------------------------------------------------------------------
+5.WAQTD NUMBER OF EMPLOYEES ARE REPORTING TO BLAKES MANAGER
+ans-SELECT e.ename AS employee_name, m.ename AS manager_name  
+    FROM emp e  
+    JOIN emp m ON e.mgr = m.empno  
+    JOIN dept d ON m.deptno = d.deptno  
+    WHERE d.dname = 'SALES';
+
+
+-----------------------------------------------------------------------------------------------------------------
+6.WAQTD NAME OF THE EMPLOYEE ALONG WITH HIS MANAGER ONLY IF MANAGER WORKING IN SALES DEPARTMENT
+ans-SELECT e.ename AS employee_name, m.ename AS manager_name  
+    FROM emp e  
+   JOIN emp m ON e.mgr = m.empno  
+   JOIN dept d ON m.deptno = d.deptno  
+   WHERE d.dname = 'SALES';
+
+
+--------------------------------------------------------------------------------------------------------------------
+7.WAQTD DNAME AND AVERAGE SALARY FOR EACH DEPARTMENT EXCLUDING DEPT 20
+ans-SELECT d.dname, AVG(e.sal) AS avg_salary  
+    FROM emp e  
+    JOIN dept d ON e.deptno = d.deptno  
+    WHERE e.deptno <> 20  
+    GROUP BY d.dname;
+
+
+----------------------------------------------------------------------------------------------------------------------
+8.DISPLAY NAME OF THE EMPLOYEES REPORTING TO CLERK'S MANAGER'S MANAGER .
+ans-SELECT e.ename  
+    FROM emp e  
+    WHERE e.mgr = (SELECT mgr FROM emp WHERE empno = (SELECT mgr FROM emp WHERE job = 'CLERK' LIMIT 1));
+ 
+
+---------------------------------------------------------------------------------------------------------------------------
+9.WAQTD NAME OF EMP , HIS DNAME , HIS MANAGER NAME , HIS DNAME ONLY IF EMPLOYEES MANAGER'S MANAGER WORKS IN ACCOUNTING DEPARTMENT
+ans-SELECT e.ename AS employee_name, d1.dname AS employee_department,  
+       m.ename AS manager_name, d2.dname AS manager_department  
+       FROM emp e  
+      JOIN emp m ON e.mgr = m.empno  
+       JOIN emp mm ON m.mgr = mm.empno  
+       JOIN dept d1 ON e.deptno = d1.deptno  
+       JOIN dept d2 ON mm.deptno = d2.deptno  
+       WHERE d2.dname = 'ACCOUNTING';
+
+
+------------------------------------------------------------------------------------------------------------------------------------
+10.WAQTD DEPARTMENT NAME IN WHICH THERE ARE NO EMPLOYEES
+ans-SELECT d.dname  
+    FROM dept d  
+    LEFT JOIN emp e ON d.deptno = e.deptno  
+    WHERE e.empno IS NULL;
+
+
+--------------------------------------------------------------------------------------------------------------------------------------
+11.WAQDT NAME OF EMPLOYEE AND HIS MANAGER WITH HIS MANAGER ALONG WITH THEIR
+ans-SELECT e.ename AS employee_name, m.ename AS manager_name, mm.ename AS manager_manager_name,  
+       d1.dname AS employee_department, d2.dname AS manager_department  
+       FROM emp e  
+       JOIN emp m ON e.mgr = m.empno  
+       JOIN emp mm ON m.mgr = mm.empno  
+        JOIN dept d1 ON e.deptno = d1.deptno  
+        JOIN dept d2 ON m.deptno = d2.deptno  
+        WHERE e.sal < mm.sal;
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+12)DEPARTMENT NAMES IF EMPLOYEE GETS LESS SALARY THAN MANAGER'S MANAGER .
+ans-
+SELECT DISTINCT d.dname
+FROM emp e
+JOIN emp m ON e.mgr = m.empno  
+JOIN emp mm ON m.mgr = mm.empno 
+JOIN dept d ON e.deptno = d.deptno 
+WHERE e.sal < mm.sal;  
+
+--------------------------------------------------------------------------------------------------------------------------------------------
+13.WAQTD NAMES OF EMPLOYEES INDIRECTLY REPORTING TO KING
+ans-SELECT e.ename  
+FROM emp e  
+JOIN emp m ON e.mgr = m.empno  
+JOIN emp mm ON m.mgr = mm.empno  
+WHERE mm.ename = 'KING';
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+14.WAQTD NAME OF THE EMPLOYEE GETTING 8TH MIN SALARY
+ans-
+SELECT ename  
+FROM emp  
+ORDER BY sal ASC  
+LIMIT 1 OFFSET 7;
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
+14.WAQTD NAME OF THE EMPLOYEE WHO WAS HIRED AFTER 6 EMPLOYEES
+ans-SELECT e1.ename  
+FROM emp e1  
+WHERE 6 = (
+    SELECT COUNT(*)  
+    FROM emp e2  
+    WHERE e2.hiredate <= e1.hiredate
+);
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+15.WAQTD DNAME , ENAME OF THE EMPLOYEES REPORTING TO MARTIN . ONLY IF EMPLOYEE WORKS IN ACCOUNTING OR SALES DEPT.
+ans-SELECT d.dname, e.ename  
+FROM emp e  
+JOIN dept d ON e.deptno = d.deptno  
+WHERE e.mgr = (SELECT empno FROM emp WHERE ename = 'MARTIN')  
+AND d.dname IN ('ACCOUNTING', 'SALES');
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------

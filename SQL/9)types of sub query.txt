@@ -1,0 +1,194 @@
+41.WAQTD NAME OF THE EMPLOYEES EARNING SALARY MORE THAN THE SALESMAN
+
+ans-SELECT ename
+FROM emp
+WHERE sal > (SELECT MAX(sal) FROM emp WHERE job = 'SALESMAN');
+
+---------------------------------------------------------------------------------------
+42.WAQTD DETAILS OF THE EMPLOYEES HIRED AFTER ALL THE CLERKS
+
+ans-SELECT *  
+FROM emp  
+WHERE hiredate > (SELECT MAX(hiredate) FROM emp WHERE job = 'CLERK');
+
+------------------------------------------------------------------------------------------------------------
+43.WAQTD NAME AND SALARY FOR ALL THE EMPLOYEES IF THEY ARE EARNING LESS THAN ATLEST A MANAGER
+
+ans- SELECT ename, sal  
+ FROM emp  
+ WHERE sal < ANY (SELECT sal FROM emp WHERE job = 'MANAGER');
+
+-------------------------------------------------------------------------------------------
+44.WAQTD NAME AND HIREDATE OF EMPLOYEES HIRED BEFORE ALL THE MANAGERS
+
+ans- select ename,hiredate
+     from emp
+     where hiredate<all(select hiredate from emp
+                             where job='MANAGER');
+--------------------------------------------------------------------------------------------------------
+
+45.WAQTD NAMES OF THE EMPLOYEES HIRED AFTER ALL THE MANAGERS AND EARNING SA(seleLARY MORE THAN ALL THE CLERKS
+
+ans- select ename
+     from emp
+     where hiredate>all(select hiredate from emp where job='MANAGER')
+     and sal>all(select sal from emp where job='CLERK');
+
+-----------------------------------------------------------------------------------------------------------------------
+46.WAQTD DETAILS OF THE EMPLOYEES WORKING AS CLERK AND HIRED BEFORE ATLEST A SALESMAN
+
+ans- SELECT *  
+ FROM emp  
+ WHERE job = 'CLERK'  
+ AND hiredate < ANY (SELECT hiredate FROM emp WHERE job = 'SALESMAN');
+-------------------------------------------------------------------------------------------------------------------------
+ 
+47.WAQTD DETAILS OF EMPLOYEES WORKING IN ACCOUNTING OR SALES DEPT
+ans-select *
+    from emp
+    where deptno in(select deptno from dept where dname='ACCOUNTING' or dname='SALES');
+
+--------------------------------------------------------------------------------------------------------------------------------
+
+48.WAQTD DEPARTMENT NAMES OF THE EMPOYEES WITH NAME SMITH , KING AND MILLER
+
+ans- SELECT dname  
+     FROM dept  
+     WHERE deptno IN (SELECT deptno FROM emp WHERE ename IN ('SMITH', 'KING', 'MILLER'));
+
+--------------------------------------------------------------------------------------------------------------------
+49.WAQTD DETAILS OF EMPLOYEES WORKING NEWYORK OR CHICAGO
+
+ans-select *
+    from emp
+    where deptno in(select deptno from dept where loc in('NEWYORK','CHICAGO'));
+
+--------------------------------------------------------------------------------------------------------
+50.WAQTD EMP NAMES IF EMPLOYEES ARE HIRED AFTER ALL THE EMPLOYEES OF DEPT 10
+
+ans-select ename
+    from emp
+    where hiredate > all(select hiredate from emp where deptno=10);
+
+--------------------------------------------------------------------------------------------------------------------------------
+51.WAQTD NAME OF THE EMPLOYEE EARNING MAXIMUM SALARY
+
+ans-select ename
+    from emp
+    where sal=(select max(sal) from emp);
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+52.WAQTD NAME OF THE EMPLOYEE EARNING MINIMUM SALARY
+ans- select ename
+     from emp
+     where sal=(select min(sal) from emp);
+------------------------------------------------------------------------------------------------------------------------
+53.WAQTD NAME AND HIREDATE OF THE EMPLOYEE HIRED BEFORE ALL THE EMPLOYEES (FIRST EMP)
+
+ans-SELECT ename, hiredate  
+     FROM emp  
+     WHERE hiredate=(SELECT min(hiredate) FROM emp);
+---------------------------------------------------------------------------------------------------------------
+
+54.WAQTD NAME AND HIREDATE OF THE EMPLOYEES HIRED AT THE LAST
+
+ans-SELECT ename, hiredate  
+     FROM emp  
+     WHERE hiredate=(SELECT max(hiredate) FROM emp);
+----------------------------------------------------------------------------------------------------
+55.WAQTD NAME, COMM OF THE EMPLOYEE WHO EARNS MIN COMISSION
+
+ans-select ename,comm
+    from emp
+    where comm=(select min(comm) from emp);
+----------------------------------------------------------------------------------------------------------
+56.WAQTD NAME, SAL AND COMM OF THE EMPLOYEE EARNING MAXIMUM COMISSION
+
+ans-select ename,sal,comm
+    from emp
+    where comm=(select max(comm) from emp);
+
+--------------------------------------------------------------------------------------------------
+57.WAQTD DETAILS OF THE EMPLOYEE WHO HAS GREATEST EMPNO
+
+ans- select *
+ from emp 
+ where empno=(select max(empno) from emp);
+
+----------------------------------------------------------------------------------------------------------
+58.WAQTD DETAILS OF THE EMPLOYEES HAVING THE LEAST HIREDATE
+ans-select *
+    from emp
+    where hiredate=(select max(hiredate) from emp);
+
+-------------------------------------------------------------------------------------------------------------
+59.WAQTD DETAILS OF THE EMPLOYEES EARNING LEAST ANNUAL SALARY
+ans-select emp.*,sal*12 as anu_sal
+    from emp
+    where sal*12=(select min(sal*12) from emp);
+---------------------------------------------------------------------------------------------------------------
+60.WAQTD NAME , ANNUAL SALARY OF THE EMPLOYEES IF THEIR ANNUAL SALARY IS MORE THAN ALL THE SALESMAN
+
+ans- SELECT ename, sal * 12 AS annual_salary  
+     FROM emp  
+     WHERE sal * 12 > ALL (SELECT sal * 12 FROM emp WHERE job = 'SALESMAN');
+-----------------------------------------------------------------------------------------------------------------
+61.WAQTD NAME OF THE EMPLOYEE EARNING MAXIMUMSALARY
+ans-select ename
+	from emp
+	where sal=(select max(sal) from emp);
+--------------------------------------------------------------------------------------------------------------------
+
+62.WAQTD NAME OF THE EMPLOYEE EARNING MINIMUM SALARY
+
+ans-select ename
+	from emp
+	where sal=(select min(sal) from emp);
+------------------------------------------------------------------------------------------------------------
+63.WAQTD NAME AND HIREDATE OF THE EMPLOYEE HIRED BEFORE ALL THE EMPLOYEES (FIRST EMP)
+
+ans-select ename,hiredate
+    from emp
+    where hiredate=(select min(hiredate) from emp);
+
+64.WAQTD NAME AND HIREDATE OF THE EMPLOYEES HIRED AT THE LAST
+
+ans-select ename,hiredate
+from emp
+where hiredate=(select max(hiredate) from emp);
+
+=----------------------------------------------------------------------------------------------------------------
+
+65.WAQTD NAME, COMM OF THE EMPLOYEE WHO EARNS MIN COMISSION
+
+ans-select ename,comm
+	from emp
+	where comm=(select min(comm) from emp);
+-
+------------------------------------------------------------------------------------------------
+66.WAQTD NAME, SAL AND COMM OF THE EMPLOYEE EARNING MAXIMUM COMISSION
+ans-select ename,sal,comm
+	from emp
+	where comm=(select max(comm) from emp);
+--------------------------------------------------------------------------------------------------------
+67.WAQTD DETAILS OF THE EMPLOYEE WHO HAS GREATEST EMPNO
+ans-select *
+	from emp
+	where empno=(select max(empno) from emp);
+
+-------------------------------------------------------------------------------------------------
+
+68.WAQTD DETAILS OF THE EMPLOYEES HAVING THE LEAST HIREDATE
+ans-select *
+from emp
+where hiredate=(select max(hiredate) from emp);
+----------------------------------------------------------------------------------------------------
+69.WAQTD DETAILS OF THE EMPLOYEES EARNING LEAST ANNUAL SALARY
+ans-select emp.*,sal*12 as anu_sal
+	from emp
+	where sal*12=(select min(sal*12) from emp);
+--------------------------------------------------------------------------------------------------------------------------
+70.WAQTD NAME , ANNUAL SALARY OF THE EMPLOYEES IF THEIR ANNUAL SALARY IS MORE THAN ALL THE SALESMAN
+ans-select ename,sal*12 as anu_sal
+	from emp
+	where sal*12>all(select sal*12 from emp where job='SALESMAN');

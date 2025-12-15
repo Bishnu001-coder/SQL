@@ -1,0 +1,62 @@
+1. WAQTD the designations in which there are at lest 2 employees Present .
+
+ans-select job,count(job)
+    from emp
+    group by job
+    having count(job)>=2;
+
+-------------------------------------------------------------------------------------------
+2. WAQTD the names that are repeated
+
+ans- select count(ename)
+     from emp
+     group by ename
+     having count(ename)>1;
+----------------------------------------------------------------------------------------------
+3. WAQTD names that are repeated exactly twice .
+
+ans-select ename,count(ename)
+from emp
+group by ename
+having count(ename)>2;
+
+--------------------------------------------------------------------------------------------------
+4. WAQTD the salary that is repeated .
+ans- select sal,count(sal)
+     from emp
+     group by sal
+     having count(sal)>1;
+--------------------------------------------------------------------------------------------------
+5. WAQTD number of employees working in each dept having At least 2 emp's Character 'A' or 'S' in their names .
+ans-select deptno,count(ename)
+    from emp 
+    where ename like '%A%' or ename like '%S%'
+    group by deptno
+    having count(ename)>2;
+----------------------------------------------------------------------------------------------------
+6. WAQTD job and total salary of each job , if the total salary Of each job is greater than 3450 .
+ans-select job,sum(sal)
+    from emp
+    group by job
+    having sum(sal)>3450;
+----------------------------------------------------------------------------------------------------
+7. WAQTD job and total salary of the employees if the employees Are earning more than 1500.
+ans-select job,sum(sal)
+    from emp
+    where sal>1500
+    group by job;
+--------------------------------------------------------------------------------------------------------
+8. WAQTD Job wise maximum salary if the maximum salary Of each job exceeds 2000 .
+ans- select job,max(sal)
+     from emp
+     where sal>2000
+     group by job;
+-------------------------------------------------------------------------------------------------------------------
+9. WAQTD number of emp earning sal more than 1200 in each job and the total sal needed to pay emp of each job must exceeds 3800.
+ans-
+ SELECT job, COUNT(*) AS num_of_employees,sum(sal) as Total_sal
+ from emp
+ where sal>1200
+ group by job
+ having sum(sal)>3800;
+-------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,107 @@
+Here are the questions from the second image you uploaded (same as the first, but clearer):
+
+---
+
+1. **List all the DEPTNAME and LOC of all the SALESMAN, MANAGER-MANAGER’s.**
+2. **Display the last employee record with 25% hike in salary.**
+3. **What is the DNAME in which maximum number of employees work?**
+4. **Display DNAME, LOC, DEPTNO of employees who have same reporting manager.**
+5. **Display department name which is having at least one ‘Manager’.**
+6. **What is the DNAME of the employees whose manager earns more than 2000.**
+7. **Display all the employees whose salary is greater than avg salary of department 20.**
+8. **List employees who have commission greater than maximum salary of all the Salesman and who do not report to KING directly.**
+9. **List the DEPT NAME that are having at least 3 employees but not more than 5 employees in it.**
+10. **Display the number of employees who work for Research Dept and their salary is lesser than one of the salary in department 10.**
+11. **What is the DNAME if the employee’s manager earns 2nd max salary?**
+12. **What are the names of the employees who have same reporting manager and earn salary more than the first hired employee?**
+13. **What are the details of the employee if the employee works as a Salesman or Manager and reports to KING?**
+14. **What is the name and salary of the employees working in LOC Chicago or New York and earn salary more than SCOTT?**
+15. **What are the details of the employee working as a Manager and reports to BLAKE and earns salary more than ALLEN?**
+
+
+Here are the questions from the third image:
+
+
+6. **What is the DNAME of the employees whose manager earns more than 2000?**
+7. **Display all the employees whose salary is greater than average salary of department 20.**
+8. **List employees who have commission greater than maximum salary of all the salesman and who do not report to KING directly.**
+9. **List the DEPT NAME that are having at least 3 employees but not more than 5 employees in it.**
+10. **Display the number of employees who work for Research dept and their salary is lesser than one of the salaries in department 10.**
+11. **What is the DNAME if the employee’s manager earns 2nd max salary?**
+12. **What are the names of the employees who have same reporting manager and earn salary more than the first hired employee?**
+13. **What are the details of the employee if the employee works as a salesman or manager and reports to KING?**
+14. **What is the name and salary of the employees working in LOC Chicago or New York and earn salary more than SCOTT?**
+15. **What are the details of the employee working as a manager and reports to BLAKE and earns salary more than SCOTT who is working in accounting dept?**
+
+---
+
+Let me know if you want SQL solutions for any or all of these questions.
+
+
+Here are the questions listed in the image you provided:
+
+---
+
+### SQL Query-Based Questions (Likely from EMP-MGR Table - Oracle HR Schema)
+
+1. **WAQTD name of the employee and his manager's name if employee is working as CLERK**
+
+2. **WAQTD name of the employee and manager's designation if manager works in DEPT 10 or 20**
+
+3. **WAQTD name of the employee and manager's salary if employee and manager both earn more than 2300**
+
+4. **WAQTD employee name and manager's hiredate if employee was hired before 1982**
+
+5. **WAQTD employee name and manager's commission if employee works as SALESMAN and manager works in DEPT 30**
+
+6. **WAQTD employee name and manager name and their salaries if employee earns more than manager**
+
+7. **WAQTD name and hiredate, manager name and hiredate if manager was hired before employee**
+
+8. **WAQTD employee name and manager name if both are working in the same job**
+
+9. **WAQTD employee name and manager name if manager is working as actual manager**
+
+10. **WAQTD employee name and manager name along with their annual salaries if employee works in DEPT 20 and manager's salary is greater than employee's salary**
+
+11. **WAQTD employee's name and manager's designation for all the employees**
+
+12. **WAQTD employee's name and manager's salary for all the employees if manager's salary ends with 50**
+
+---
+
+Would you like the **SQL queries** for these questions as well?
+
+
+
+Here are the SQL-style descriptive questions from the second image:
+
+---
+
+### SQL Query-Based Questions (Set 2):
+
+1. **WAQTD ename, manager's name and employee's location for the employees working as 'CLERK'**
+
+2. **WAQTD ename, manager's salary and employee's location if manager works as 'PRESIDENT'**
+
+3. **WAQTD ename, employee's name, manager's name, manager's salary along with employee's dname if employee earns more than manager**
+
+4. **WAQTD ename, sal, manager's dname if manager works in department 30**
+
+5. **WAQTD employee's dname, employee's ename, manager's name if emp and manager work in same location**
+
+6. **WAQTD ename, hiredate, manager's hiredate if manager was hired before the employee**
+
+7. **WAQTD employee's name, manager's name along with manager's department name if manager is hired before the employee and manager works in 'ACCOUNTING' department**
+
+8. **WAQTD ename, employee's name along with manager's name if employee works in New York with salary more than 3000**
+
+9. **WAQTD employee's name with dname, manager's name with dname if employee works in DEPT 10**
+
+10. **WAQTD employee's name with dname, manager's name with dname if manager works as PRESIDENT or manager's salary must be greater or equal to manager's salary**
+
+---
+
+Would you like SQL queries written for these as well?
+
+

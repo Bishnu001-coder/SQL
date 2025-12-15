@@ -1,0 +1,103 @@
+1)what is the differnece between DBMS and RDBMS
+ans)Here's a **6-mark type answer** on the **difference between DBMS and RDBMS**:
+
+### **Difference Between DBMS and RDBMS**
+
+| Feature              | DBMS (Database Management System)           | RDBMS (Relational Database Management System)               |
+| -------------------- | ------------------------------------------- | ----------------------------------------------------------- |
+| **Data Structure**   | Stores data as files or collections of data | Stores data in **tables** with rows and columns             |
+| **Relation Support** | No relation between data                    | Supports **relationships** using **foreign keys**           |
+| **Data Integrity**   | Does not support full data integrity        | Enforces **data integrity**, constraints, and normalization |
+| **Normalization**    | Not supported or manually done              | Supports **data normalization** to reduce redundancy        |
+| **Examples**         | File systems, XML, Microsoft Access (older) | MySQL, Oracle, SQL Server, PostgreSQL, etc.                 |
+| **Security**         | Less security features                      | More secure with **user roles, permissions, and access**    |
+
+* DBMS is a broader term for systems that manage data.
+* RDBMS is an advanced version that follows **relational model**, offering better data consistency, integrity, and security.
+
+---------------------------------------------------------------------------------------------------------------------------------
+2)what is the differnce between primary key and foreign key
+ans)Here is a **6-mark type answer** on the **difference between Primary Key and Foreign Key**:
+---
+### **Difference Between Primary Key and Foreign Key**
+
+| Feature               | Primary Key                                                                    | Foreign Key                                                    |
+| --------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| **Definition**        | A column (or set of columns) that **uniquely identifies** each row in a table. | A column that **references the primary key** of another table. |
+| **Uniqueness**        | **Must be unique** for every row in the table.                                 | Can have **duplicate values**.                                 |
+| **NULL Values**       | **Cannot contain NULL** values.                                                | **Can contain NULL** values.                                   |
+| **Purpose**           | Used to **uniquely identify records** within the same table.                   | Used to **establish a relationship** between tables.           |
+| **Table Requirement** | Each table **can have only one** primary key.                                  | A table **can have multiple** foreign keys.                    |
+| **Example**           | `StudentID` in `Students` table                                                | `StudentID` in `Marks` table refers to `Students`              |
+---
+✅ **Summary**:
+
+* **Primary Key** ensures each record is **unique** and identifiable.
+* **Foreign Key** creates a **link between two tables**, ensuring **referential integrity**.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+3)what is the differnce between char and varchar?
+ans)Here is a **6-mark type answer** on the **difference between `CHAR` and `VARCHAR`**:
+
+---
+
+### **Difference Between CHAR and VARCHAR**
+
+| Feature                | `CHAR` (Character)                            | `VARCHAR` (Variable Character)                      |
+| ---------------------- | --------------------------------------------- | --------------------------------------------------- |
+| **Storage Type**       | Fixed-length character data                   | Variable-length character data                      |
+| **Storage Efficiency** | Wastes space if data is smaller than length   | More efficient storage for variable-length data     |
+| **Padding**            | Pads with spaces to match defined length      | Does **not pad** with extra spaces                  |
+| **Performance**        | Slightly faster for fixed-length data         | Slightly slower due to length variability           |
+| **Use Case**           | Best for **fixed-length** values (e.g., PIN)  | Best for **variable-length** values (e.g., names)   |
+| **Example**            | `CHAR(5)` stores "Hi" as `"Hi   "` (3 spaces) | `VARCHAR(5)` stores "Hi" as `"Hi"` (no extra space) |
+
+---
+
+✅ **Summary**:
+0
+* Use **`CHAR`** for fixed-size values.
+* Use **`VARCHAR`** for values where length may vary to **save space**.
+
+
+4)differnce between where claues and having claues
+ans)| Feature                 | `WHERE` Clause                         | `HAVING` Clause                         
+| ----------------------- | -------------------------------------- | -------------------------------------------- |
+| **Usage**               | Filters **rows before** grouping       | Filters **groups after** grouping            |
+| **Aggregate Functions** | ❌ Cannot use aggregate functions      | ✅ Can use aggregate functions                |
+| **Applies To**          | Individual rows in a table             | Grouped data using `GROUP BY`                |
+| **Execution Order**     | Executed **before GROUP BY**           | Executed **after GROUP BY**                  |
+| **Performance**         | Faster since it works on rows directly | Slightly slower as it processes grouped data |
+| **Example**             | `WHERE salary > 5000`                  | `HAVING AVG(salary) > 5000`                  |
+
+
+5)what is the diiference between co-related sub quary and sub-quary?
+| Feature            | **Subquery** (Simple)                               | **Correlated Subquery**                                                 |
+| ------------------ | --------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Definition**     | A query inside another query                        | A subquery that **references columns** from the outer query             |
+| **Execution**      | Executed **once** and result is used by outer query | Executed **once for every row** in the outer query                      |
+| **Dependency**     | **Independent** of outer query                      | **Depends** on outer query columns                                      |
+| **Can run alone?** | Yes                                                 | No                                                                      |
+| **Performance**    | Faster for static filtering                         | Slower due to row-by-row execution                                      |
+| **Use Case**       | When you need a single value or set of values       | When filtering based on row-wise dynamic conditions                     |
+| **Example**        | `WHERE SAL > (SELECT AVG(SAL) FROM EMP)`            | `WHERE SAL > (SELECT AVG(SAL) FROM EMP E2 WHERE E2.DEPTNO = E1.DEPTNO)` |
+
+
+6)Difference Between DROP and PURGE in Oracle SQL
+ans)
+| Feature                | `DROP`                                                        | `PURGE`                                                      |
+| ---------------------- | ------------------------------------------------------------- | ------------------------------------------------------------ |
+| **Purpose**            | Removes a table or object from the database                   | Permanently deletes dropped objects from the **Recycle Bin** |
+| **Recovery Possible?** | ✅ Yes, using `FLASHBACK TABLE TO BEFORE DROP` (if not purged) | ❌ No, object cannot be recovered once purged                 |
+| **Stored In**          | Recycle Bin                                                   | Completely removed                                           |
+| **Command Example**    | `DROP TABLE EMP;`                                             | `PURGE TABLE EMP;`                                           |
+| **Performance**        | Slower, because it keeps the object in the Recycle Bin        | Faster, skips bin and frees space immediately                |
+| **Visibility**         | Dropped object appears in `USER_RECYCLEBIN`                   | Purged object is no longer visible in `USER_RECYCLEBIN`      |
+| **Usage**              | When you may need to recover the object later                 | When you're sure the object should be deleted permanently    |
+
+
+
+
+
+
+

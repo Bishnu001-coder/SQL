@@ -1,0 +1,37 @@
+📌 1. Subqueries
+List all the deptname and loc of all the salesman manager-manager's
+
+Display the last employee record (hired last) with 25% hike in salary
+
+WAQTD the dname in which maximum number of employees work
+
+Display dname, loc, deptno of employees who have same reporting manager
+
+Display department name which is having at least one 'manager'
+
+WAQTD the dname of the employees whose manager earns more than 2000
+
+Display all employees whose salary is greater than avg salary of dept 20
+
+List employees who have commission greater than max salary of all salesman and do not report to KING
+
+List dept names with 3 to 5 employees
+
+Display number of employees working in 'RESEARCH' dept and salary less than one of salary in dept 10
+
+WAQTD the dname if employee's manager earns 2nd max salary
+
+WAQTD names of employees with same reporting manager and earn more than first hired employee
+
+WAQTD details of employee if employee is salesman or manager and reports to KING
+
+
+WAQTD name and salary of employees in Chicago or New York earning more than SCOTT
+
+WAQTD details of manager who reports to BLAKE and earns more than SCOTT from Accounting
+
+Find employees who earn highest salary in dept where min salary is >1500
+
+Display dept numbers where total salary is less than max total salary of any dept
+
+

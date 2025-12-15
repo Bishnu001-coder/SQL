@@ -1,0 +1,164 @@
+1) LIST ALL THE EMPLOYEES WHOSE COMMISSION IS NULL
+ans- select *
+     from emp
+     where comm is null;
+--------------------------------------------------------------------------------
+
+2) LIST ALL THE EMPLOYEES WHO DON’T HAVE A REPORTING MANAGER
+ans-select emp.*
+    from emp
+    where MGR is null;
+-------------------------------------------------------------------------------
+3) LIST ALL THE SALESMEN IN DEPT 30
+ans-SELECT ENAME 
+    FROM EMP
+    WHERE JOB = 'SALESMAN' AND DEPTNO = 30;
+--------------------------------------------------------------------------------
+
+4) LIST ALL THE SALESMEN IN DEPT NUMBER 30 AND HAVING SALARY GREATER THAN 1500
+ans-select emp.*
+    from emp
+    where job='SALESMAN' and deptno=30 and sal>1500;
+-----------------------------------------------------------------------------------
+5) LIST ALL THE EMPLOYEES WHOSE NAME STARTS WITH ‘S’ OR ‘A’
+ans-select emp.*
+from emp
+where ename like 'S%' or ename like 'A%';
+-----------------------------------------------------------------------------------
+
+6) LIST ALL THE EMPLOYEES EXCEPT THOSE WHO ARE WORKING IN DEPT 10 & 20.
+ans-select emp.*
+    from emp 
+    where deptno !=10 and deptno !=20;
+-------------------------------------------------------------------------------------
+7) LIST THE EMPLOYEES WHOSE NAME DOES NOT START WITH ‘S’
+ans- select emp.*
+     from emp
+     where ename not like 'S%';
+--------------------------------------------------------------------------------------
+
+8) LIST ALL THE EMPLOYEES WHO ARE HAVING REPORTING MANAGERS IN DEPT 10
+ans-select emp.*
+    from emp
+    where job='MANAGER' and deptno=10;
+---------------------------------------------------------------------------------------
+9) LIST ALL THE EMPLOYEES WHOSE COMMISSION IS NULL AND WORKING AS CLERK
+ans- select emp.*
+     from emp
+     where job='CLERK' and comm is null;
+-----------------------------------------------------------------------------------------
+10) LIST ALL THE EMPLOYEES WHO DON’T HAVE A REPORTING MANAGER IN DEPTNO 10 OR 30
+ans- select emp.*
+     from emp
+     where mgr is null and deptno in(10,20);
+-----------------------------------------------------------------------------------------
+
+11) LIST ALL THE SALESMEN IN DEPT 30 WITH SAL MORE THAN 2450
+ans- select *
+     from emp 
+     where sal >2450 and job='SALESMAN' and deptno=30;
+------------------------------------------------------------------------------------------
+
+12) LIST ALL THE ANALYST IN DEPT NUMBER 20 AND HAVING SALARY GREATER THAN 2500
+ans-select *
+    from emp
+    where job='ANALYST' and deptno=20 and sal>2500;
+--------------------------------------------------------------------------------------------
+13) LIST ALL THE EMPLOYEES WHOSE NAME STARTS WITH ‘M’ OR ‘J’
+ans-select emp.*
+    from emp
+    where ename like 'M%' or ename like 'J%';
+--------------------------------------------------------------------------------------------
+
+14) LIST ALL THE EMPLOYEES WITH ANNUAL SALARY EXCEPT THOSE WHO ARE WORKING IN DEPT 30
+ans-select emp.*,sal*12 as anu
+from emp
+where deptno!=30;
+------------------------------------------------------------------------------------------------------------
+
+15) LIST THE EMPLOYEES WHOSE NAME DOES NOT END WITH ‘ES’ OR ‘R’
+ans-select emp.*
+    from emp
+    where ename not like '%ER' or ename not like '%R';
+-------------------------------------------------------------------------------------------------------------
+16) LIST ALL THE EMPLOYEES WHO ARE HAVING REPORTING MANAGERS IN DEPT 10 ALONG WITH 10% HIKE IN SALARY
+ans-select emp.*,sal*1.10 as sal_hike
+from emp
+where job='MANAGER' and deptno=10;
+-----------------------------------------------------------------------------------------------------------------------------------
+17) DISPLAY ALL THE EMPLOYEE WHO ARE ‘SALESMAN’S HAVING ‘E’ AS THE LAST BUT ONE CHARACTER IN ENAME BUT SALARY HAVING EXACTLY 4 CHARACTER
+ans-select emp.*
+    from emp
+    where job='SALESMAN
+    and ename like '%E_'
+    and length(sal)=4;
+----------------------------------------------------------------------------------------------------------------------------------
+
+18) DISPLAY ALL THE EMPLOYEE WHO ARE JOINED AFTER YEAR 81
+ans-select emp.*
+    from emp
+    where hiredate>'20-FEB-81';
+-----------------------------------------------------------------------------------------------------------------------------------
+19) DISPLAY ALL THE EMPLOYEE WHO ARE JOINE IN FEB
+ans-select emp.*
+from emp
+where hiredate like '%FEB%';
+-------------------------------------------------------------------------------------------------------------------------------------
+20) LIST THE EMPLOYEES WHO ARE NOT WORKING AS MANAGERS AND CLERKS IN DEPT 10 AND 20 WITH A SALARY IN THE RANGE OF 1000 TO 3000
+ans-select emp.*
+    from emp
+    where job!='MANAGER' and job!='CLERK' and deptno in (10,20)
+    and sal between 1000 and 3000;
+----------------------------------------------------------------------------------------------------------------------------------------
+
+21) LIST THE EMPLOYEES WHOSE SALARY NOT IN THE RANGE OF 1000 TO 2000 AND WORKING IN DEPT 10,20 OR 30 EXCEPT ALL SALESMEN
+ans-select emp.*
+    from emp
+    where sal not between 1000 and 2000 and deptno in (10,20,30)
+    and job!='SALESMAN';
+-----------------------------------------------------------------------------------------------------------------------------------------------
+22) LIST THE DEPARTMENT NAMES WHICH ARE HAVING LETTER ‘O’ IN THEIR LOCATIONS AS WELL AS THEIR DEPARTMENT NAMES
+ans-select dname,loc
+    from dept
+    where loc like '%O%';
+-------------------------------------------------------------------------------------------------------------------------------------------------
+23) DISPLAY ALL THE EMPLOYEES WHOSE JOB HAS STRING ‘MAN’ IN IT.
+ans-select emp.*
+    from emp
+    where job like '%MAN%';
+--------------------------------------------------------------------------------------------------------------------------------------------------
+24)LIST THE EMPLOYEES WHO ARE HIRED AFTER 82 AND BEFORE 87.
+ans- select emp.* from emp
+     where hiredate>'23-JAN-82' and hiredate<'19-APR-87';
+-------------------------------------------------------------------------------------------------------------------------------------------------
+25)WAQTD ALL THE DETAILS OF EMPLOYEES HIRED IN NOVEMBER AND DECEMBER.
+ans-SELECT emp.* 
+    FROM emp
+    WHERE hiredate LIKE '%NOV%' OR hiredate LIKE '%DEC%';
+--------------------------------------------------------------------------------------------------------------------------------------------------
+26)LIST ALL THE EMPLOYEE NAMES AND COMISSION FOR THOSE EMPLOYEES WHO EARN COMISSION MORE THAN THEIR SALARY
+ans- select ename,comm
+     from emp
+     where comm>sal;
+----------------------------------------------------------------------------------------------------------------------------------
+27)WAQTD NAME AND DESIGNATION FOR ALL THE EMPLOYEES HAVING REPORTING MANAGERS AND ALSO THEIR NAMES STARTING WITH ‘S’
+ans-select ename,job
+from emp
+where mgr is not null and ename like 'S%';
+--------------------------------------------------------------------------------------------------------------------------------------
+28)WAQTD NAME AND SALARY OF ALL THE EMPLOYEES IF THEIR ANNUAL SALARY ENDS WITH ‘0’.
+ans- select ename,sal,sal*12 as anu_sal
+     from emp
+     where sal*12 like '%0';
+---------------------------------------------------------------------------------------------------------------------------------------
+29)WAQTD NAME OF THE EMPLOYEE HAVING ATLEAST 2L’s IN HIS NAME .
+ans- select ename from emp where ename like '%L%L%';
+----------------------------------------------------------------------------------------
+30)WAQTD NAME OF THE EMPLOYEES WHOS NAME STARTS WITH A ‘VOWEL’
+ans- select ename
+     from emp
+     where ename like '%A%' or ename like '%E%' or ename like '%I%' or
+     ename like '%O%' or ename like '%U%';
+
+---------------------------------------------------------------------------------------------------------
+
